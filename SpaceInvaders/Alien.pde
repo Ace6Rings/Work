@@ -17,8 +17,8 @@ class Alien{
   public Alien (int _x, int _y){
     x     = _x;
     y     = _y;
-    h     = 40; //set hitbox width and height as the model width and height
-    w     = 30;
+    h     = 30; //set hitbox width and height as the model width and height
+    w     = 40;
     life  = 1;
     alive = true;
   }
@@ -54,8 +54,8 @@ class Alien{
   void kill(){
     alive = false;
   }   
-  Projectile shoot(int speed){
-    return new Projectile(x, y, speed);
+  Projectile shoot(int speed) {
+    return new Projectile(x + w / 2, y + h, speed);
   }
   void display () { //hit box and the actual alien is different
     // Green body
