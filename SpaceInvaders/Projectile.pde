@@ -37,4 +37,5 @@ class Projectile {
            x + w > alien.getX() &&
            y < alien.getY() + alien.getH() &&
            y + h > alien.getY();
+  }
 }
