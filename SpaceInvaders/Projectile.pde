@@ -6,9 +6,11 @@ class Projectile {
   
   
   
-  Projectile (int _x, int y, int speed){
-    
-    
+  Projectile (int _x, int _y, int _speed){
+    x = _x;
+    y = _y;
+    speed = _speed;
   }
+  
   
 }
