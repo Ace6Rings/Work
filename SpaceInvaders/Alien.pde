@@ -2,38 +2,47 @@ class Alien{
   private int x;
   private int y;
   private int type;
+  private int life;
   private boolean alive;
   
-  public Alien (int _type, int _x, int _y){ //js delete this if we dont do alien types
+  public Alien (int _life, int _x, int _y){ 
     x     = _x;
     y     = _y;
-    type  = _type;
+    life  = _life;
     alive = true;
   }
   public Alien (int _x, int _y){
     x     = _x;
     y     = _y;
-    // type will js be default. if u dont want a type js kill the instance variable
+    life  = 1;
     alive = true;
   }
   //methods
   
   int getX () {
-   return x; 
+    return x; 
   }
   
   int getY() {
     return y;
   }
-  void moveRight() {
-    x++;
+  
+  void move(int dx, int dy){
+    x = x + dx;
+    y = y + dy;
   }
   
-  void moveLeft() {
-    x--;
+  void takeDamage() {
+    life--;
+  }
+  int getLife() {
+    return life;
+  }
+  void kill(){
+    alive = false;
+  }   
+  Projectile shoot(int speed){
+    return new Projectile(x, y, speed);
   }
   
-  
-    
-    
 }
