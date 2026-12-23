@@ -3,7 +3,6 @@ class Alien{
   private int y;
   private int h; //width and height of the hitbox
   private int w;
-  private int type;
   private int life;
   private boolean alive;
   
@@ -15,11 +14,11 @@ class Alien{
     life  = _life;
     alive = true;
   }
-  public Alien (int _x, int _y, int _h, int _w){
+  public Alien (int _x, int _y){
     x     = _x;
     y     = _y;
-    h     = _h;
-    w     = _w;
+    h     = 40; //set hitbox width and height as the model width and height
+    w     = 30;
     life  = 1;
     alive = true;
   }
@@ -38,7 +37,9 @@ class Alien{
   int getW() {
     return w;
   }
-  
+  boolean isAlive() {
+    return alive;
+  }
   void move(int dx, int dy){
     x = x + dx;
     y = y + dy;
