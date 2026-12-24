@@ -5,10 +5,10 @@ class AlienArmy{
   int w;
   int h;
   int direction;
-  
+
   int left = 0;
   int right = 1;
-  
+
   public AlienArmy(int x, int y, int w, int h, int row, int col){
     this.enemies = new Alien[row][col];
     this.x = x;
@@ -16,68 +16,45 @@ class AlienArmy{
     this.w = w;
     this.h = h;
     this.direction = right;
-    
+
     for(int i = 0; i < enemies.length; i++){
       for(int j = 0; j < enemies[i].length; j++){
-        enemies[i][j] = new Alien (x + (i * (w / enemies.length)), y + (j * (h / enemies[i].length)));
+        enemies[i][j] = new Alien(x + j * (w / col), y + i * (h / row));
       }
     }
   }
-  
-  
-  
+
   public void display(){
     for(int i = 0; i < enemies.length; i++){
       for(int j = 0; j < enemies[i].length; j++){
-        enemies[i][j].display();
-      }  
+        if(enemies[i][j].isAlive()){
+          enemies[i][j].display();
+        }
+      }
     }
   }
-  
-  public void moveRight(){
-    this.x += 5;
-    for(int i = 0; i < enemies.length; i++){
-      for(int j = 0; j < enemies[i].length; j++){
-        enemies[i][j].moveRight();
-      }  
-    }
-  }
-  
-  public void moveLeft(){
-    this.x -= 5;
-    for(int i = 0; i < enemies.length; i++){
-      for(int j = 0; j < enemies[i].length; j++){
-        enemies[i][j].moveLeft();
-      }  
-    }
-  }
-  
-  public void moveDown(){
-    this.y += 5;
-    for(int i = 0; i < enemies.length; i++){
-      for(int j = 0; j < enemies[i].length; j++){
-        enemies[i][j].moveDown();
-      }  
-    }
-  }
-  
+
   public void move(){
     boolean hitRight = direction == right && x + w >= width - 20;
-    boolean hitLeft  = direction == left && x <= 20;
-    if (hitRight || hitLeft){
-      moveDown();
-      if(this.direction == right){
-        this.direction = left;
-      }
-      else if(this.direction == left){
-        this.direction = right;
-      }
+    boolean hitLeft = direction == left && x <= 20;
+    int dx = 0;
+    int dy = 0;
+    if(hitRight || hitLeft){
+      dy = 10;
+      direction = direction == right ? left : right;
     }
     else if(direction == left){
-      this.moveLeft();
+      dx = -2;
     }
-    else if(direction == right){
-      this.moveRight();
+    else{
+      dx = 2;
+    }
+    x += dx;
+    y += dy;
+    for(int i = 0; i < enemies.length; i++){
+      for(int j = 0; j < enemies[i].length; j++){
+        enemies[i][j].move(dx, dy);
+      }
     }
   }
 }

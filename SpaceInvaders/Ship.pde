@@ -75,3 +75,4 @@ class Ship{
     rect(x + 5, y - 8, 5, 8);
     rect(x + 30, y - 8, 5, 8);
 }
+}
